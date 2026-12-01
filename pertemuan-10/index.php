@@ -38,7 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
-$nim = "2622500044";
+$nim = "2622500062";
 $namaMahasiswa = "Hellen Audreynalin";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
