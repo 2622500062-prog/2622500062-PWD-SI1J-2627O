@@ -1,8 +1,8 @@
 # Pertemuan 12 - CRUD - CREATE: Penyimpanan Data dengan MySQLi Prepared Statement
 
 ## Identitas Mahasiswa
-- **NIM:** [Isi NIM Anda, misal: 0344300002]
-- **Nama:** [Isi Nama Anda]
+- **NIM:** [Isi NIM Anda, misal: 2622500062]
+- **Nama:** [Hellen Audreynalin]
 - **Program Studi:** Sistem Informasi
 - **Mata Kuliah:** Pemrograman Web Dasar (IS205)
 
