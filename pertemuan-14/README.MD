@@ -62,13 +62,13 @@ Ruang lingkup: POST form edit, validasi primary key + data masukan, normalisasi 
 
 ## J. Pengujian
 - Tambah: form tambah masih jalan, data baru masuk.
-- Edit berhasil: klik Edit, ubah data, Simpan Perubahan → pesan "Perubahan data berhasil disimpan.", data baru tampil di READ.
+- Edit berhasil: ID 1, nama sebelum "Data Tes" → sesudah "Data Tes Edit 14", pesan "Perubahan data berhasil disimpan." tampil, data baru tampil di READ.
 - Edit gagal (nama dikosongkan): error tampil, balik ke form edit yang sama, input terakhir tetap tampil.
 - Record tidak ditemukan (`?id=9999`): pesan "Data tidak ditemukan.", tombol Simpan tidak tampil.
-- Status: [isi setelah dites: Berhasil / Belum]
+- Status: Berhasil
 
 ## Catatan Kendala
-Tidak ada / [isi kalau ada]
+Tidak ada
 
 ## Status Akhir P14
-[Selesai setelah pengujian di localhost berhasil]
+Selesai, pengujian di localhost berhasil. ID 1: "Data Tes" → "Data Tes Edit 14"
