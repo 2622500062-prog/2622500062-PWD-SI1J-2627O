@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Mahasiswa</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Profil Mahasiswa</h1>
+            <button
+                class="nav-toggle"
+                id="navToggle"
+                type="button"
+                aria-label="Buka navigasi"
+                aria-controls="navMenu"
+                aria-expanded="false">
+                &#9776;
+            </button>
+        </div>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Selamat Datang</h2>
+            <p>
+                Halo, saya <strong>Cantika Putih</strong>. Saya sedang mempelajari matakuliah
+                <strong>Pemrograman Web Dasar</strong> pada tahun akademik 2026/2027.
+            </p>
+            <img src="img/foto-profil.jpg" alt="Foto profil Nama Mahasiswa" />
+        </section>
+
+        <section id="about">
+            <h2>Tentang Saya</h2>
+            <article>
+                <h3>Profil Singkat</h3>
+                <p>Program Studi: Sistem Informasi (SI)</p>
+                <p>Fokus program studi: Sistem informasi dan proses bisnis</p>
+                <p>Status mahasiswa: Aktif</p>
+                <p>Semester: 4 (Semester menengah)</p>
+                <p>Sisa semester hingga batas: 4</p>
+                <p>Pemeriksaan rentang semester: Sesuai rentang</p>
+                <p>IPK: 3,75</p>
+                <p>Catatan tambahan: Belum ada</p>
+
+                <h3>Target Belajar</h3>
+                <ol>
+                    <li>Target belajar ke-1: Memahami sintaks dasar PHP.</li>
+                    <li>Target belajar ke-2: Menggunakan variabel dan konstanta.</li>
+                    <li>Target belajar ke-3: Menerapkan operator dan percabangan.</li>
+                    <li>Target belajar ke-4: Menggunakan perulangan for dan while.</li>
+                    <li>Target belajar ke-5: Belum dipetakan</li>
+                </ol>
+
+                <h3>Teknologi Web yang Dipelajari</h3>
+                <p>Teknologi pertama yang dipelajari: HTML</p>
+                <p>Daftar teknologi yang dipelajari:</p>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                </ul>
+
+                <h3>Semester:</h3>
+                <ol>
+                    <li>Semester 1</li>
+                    <li>Semester 2</li>
+                    <li>Semester 3</li>
+                </ol>
+            </article>
+        </section>
+
+        <section id="contact">
+            <h2>Kontak</h2>
+            <p>
+                Kunjungi <a target="_blank" href="https://github.com/satpamal">profil GitHub saya</a>.
+            </p>
+
+            <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label><br />
+                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label><br />
+                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="semester">Semester</label><br />
+                    <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Kunjungan</label><br />
+                    <input class="input-form" type="date" id="tanggal" name="tanggal" required />
+                </div>
+
+                <div class="form-group">
+                    <p>Jenis Pesan</p>
+                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+                    <label for="pertanyaan">Pertanyaan</label>
+                    <input type="radio" id="saran" name="jenis_pesan" value="saran" />
+                    <label for="saran">Saran</label>
+                </div>
+
+                <div class="form-group">
+                    <p>Topik yang Diminati</p>
+                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+                    <label for="minat-html">HTML</label>
+                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+                    <label for="minat-css">CSS</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="prodi">Program Studi</label><br />
+                    <select class="input-form" id="prodi" name="prodi" required>
+                        <option value="">-- Pilih Program Studi --</option>
+                        <option value="SI">Sistem Informasi</option>
+                        <option value="TI">Teknik Informatika</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pesan">Pesan</label><br />
+                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
+                </div>
+
+                <button type="submit">Kirim</button>
+                <button type="reset">Batal</button>
+                <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Cantika Putih [0344300002]</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)
+
+Jika formulir pada `index.html` ini dikirim (`submit`) melalui Laragon/localhost, atribut `action="index.php"` akan tetap meneruskan datanya ke `index.php` untuk diproses oleh PHP[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span).
