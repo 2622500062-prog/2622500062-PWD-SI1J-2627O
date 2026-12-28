@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Mahasiswa - Pertemuan 14 (CRUD UPDATE II)</title>
+    <style>
+        :root {
+            --primary: #003366;
+            --primary-hover: #002244;
+            --border-color: #d1d5db;
+            --bg-light: #f8fafc;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --success-bg: #ecfdf5;
+            --success-text: #065f46;
+            --success-border: #a7f3d0;
+            --error-bg: #fef2f2;
+            --error-text: #991b1b;
+            --error-border: #fecaca;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin: 18px 0 12px;
+            font-size: 1.15rem;
+        }
+
+        .subtitle {
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .subtitle a {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        /* Flash Messages */
+        .form-feedback-error {
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border: 1px solid var(--error-border);
+            border-radius: 4px;
+            padding: 12px 16px 12px 32px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+        }
+
+        .form-feedback-success {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+            border-radius: 4px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+        }
+
+        .status-edit-msg {
+            margin: 12px 0;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        .status-edit-msg.ok {
+            color: var(--success-text);
+        }
+
+        .status-edit-msg.err {
+            color: var(--error-text);
+        }
+
+        /* Form Styling */
+        .form-wrapper {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            background-color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .form-wrapper.form-edit {
+            background-color: #f9fafb;
+            border-color: #93c5fd;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label.field-label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .input-form {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+        }
+
+        .input-form:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.input-form {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .option-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .option-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .link-cancel {
+            color: #2563eb;
+            text-decoration: underline;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        /* Card Grid for Data Kontak */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .contact-card {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 14px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.85rem;
+        }
+
+        .contact-card .card-id {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .contact-card .btn-edit {
+            align-self: flex-start;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            margin: 4px 0 6px;
+        }
+
+        .contact-card p {
+            color: var(--text-dark);
+            word-wrap: break-word;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="contact">
+        <h2>Kontak</h2>
+        <p class="subtitle">Kunjungi <a href="https://github.com/" target="_blank" rel="noopener">profil GitHub saya</a>.</p>
+
+        <!-- Area Flash Message (Error / Sukses) setelah Redirect PRG -->
+        <div id="flashMessageArea"></div>
+
+        <!-- Area Formulir (disembunyikan jika blokirForm = true) -->
+        <div id="formSection">
+            <h3 id="formHeading">Formulir Kontak</h3>
+
+            <div class="form-wrapper" id="formWrapper">
+                <form id="contactForm" class="js-contact-form form-tambah" method="post" novalidate>
+                    <!-- Input tersembunyi untuk aksi dan primary key -->
+                    <div id="hiddenInputs"></div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="nama">Nama Lengkap</label>
+                        <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="email">Email</label>
+                        <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="semester">Semester</label>
+                        <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" placeholder="Contoh: 2" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="tanggal">Tanggal Kunjungan</label>
+                        <input class="input-form" type="date" id="tanggal" name="tanggal" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label">Jenis Pesan</label>
+                        <div class="option-group">
+                            <label>
+                                <input type="radio" name="jenis_pesan" value="pertanyaan" required> Pertanyaan
+                            </label>
+                            <label>
+                                <input type="radio" name="jenis_pesan" value="saran"> Saran
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label">Topik yang Diminati</label>
+                        <div class="option-group">
+                            <label>
+                                <input type="checkbox" name="minat[]" value="HTML"> HTML
+                            </label>
+                            <label>
+                                <input type="checkbox" name="minat[]" value="CSS"> CSS
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="prodi">Program Studi</label>
+                        <select class="input-form" id="prodi" name="prodi" required>
+                            <option value="">-- Pilih Program Studi --</option>
+                            <option value="SI">Sistem Informasi</option>
+                            <option value="TI">Teknik Informatika</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="field-label" for="pesan">Pesan</label>
+                        <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
+                    </div>
+
+                    <!-- Tombol Form (Dipisahkan antara Mode Tambah & Edit) -->
+                    <div class="btn-group" id="formButtons"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pesan status pencarian ID (pada mode edit) -->
+        <div id="editStatusMessage"></div>
+
+        <h3>Data Kontak dari Basis Data</h3>
+        <div class="cards-grid" id="cardsContainer"></div>
+
+        <footer class="footer">
+            &copy; 2026 Pemrograman Web Dasar (IS205) - Pertemuan 14
+        </footer>
+    </div>
+
+    <script>
+        const STORAGE_KEY_DATA = "pwd_p14_tbl_kontak";
+        const STORAGE_KEY_SESSION = "pwd_p14_session";
+
+        // Data awal (mengacu pada tabel tbl_kontak_nim di Modul P14)
+        const initialData = [
+            {
+                id: 1,
+                nama: "Yohanes Setiawan Japriadi",
+                email: "ysetiawanj@atmaluhur.ac.id",
+                semester: 2,
+                tanggal: "2026-11-15",
+                jenis_pesan: "saran",
+                minat: "HTML, CSS",
+                prodi: "TI",
+                pesan: "rajin-rajin lah belajar, jangan sampai menyesal kemudian atau ngeribetin dosen"
+            },
+            {
+                id: 2,
+                nama: "Andi Arief",
+                email: "andi@coba.com",
+                semester: 3,
+                tanggal: "2026-06-19",
+                jenis_pesan: "saran",
+                minat: "HTML",
+                prodi: "SI",
+                pesan: "Saya ingin belajar pemrograman web. pengen banget"
+            },
+            {
+                id: 3,
+                nama: "Citra Kirana",
+                email: "citra@cit.com",
+                semester: 2,
+                tanggal: "2026-11-15",
+                jenis_pesan: "saran",
+                minat: "HTML, CSS",
+                prodi: "TI",
+                pesan: "Hore saya bersinar cerah"
+            },
+            {
+                id: 4,
+                nama: "Sujono Adni",
+                email: "sujono@atmaluhur.ac.id",
+                semester: 3,
+                tanggal: "2026-11-24",
+                jenis_pesan: "pertanyaan",
+                minat: "HTML, CSS",
+                prodi: "SI",
+                pesan: "Lanjutkan proses yang diperlukan agar semangat"
+            },
+            {
+                id: 5,
+                nama: "Rafika Duri",
+                email: "rafika@duri.com",
+                semester: 3,
+                tanggal: "2026-11-24",
+                jenis_pesan: "saran",
+                minat: "HTML",
+                prodi: "SI",
+                pesan: "saya mau belajar di rumah ringo deh mumpung ujan"
+            },
+            {
+                id: 9,
+                nama: "Gracella Edrea Japriadi",
+                email: "cela@gmail.com",
+                semester: 3,
+                tanggal: "2026-12-06",
+                jenis_pesan: "saran",
+                minat: "CSS",
+                prodi: "SI",
+                pesan: "Cheese puff"
+            }
+        ];
+
+        // Muat data dari localStorage atau gunakan data awal
+        function loadData() {
+            const raw = localStorage.getItem(STORAGE_KEY_DATA);
+            if (!raw) {
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(initialData));
+                return [...initialData];
+            }
+            try {
+                return JSON.parse(raw);
+            } catch {
+                return [...initialData];
+            }
+        }
+
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(data));
+        }
+
+        // Simulasi $_SESSION flash message & old_input
+        function getSessionAndClear() {
+            const raw = sessionStorage.getItem(STORAGE_KEY_SESSION);
+            sessionStorage.removeItem(STORAGE_KEY_SESSION);
+            if (!raw) {
+                return { errors: [], statusValidasi: "", oldInput: null, blokirForm: false };
+            }
+            try {
+                return JSON.parse(raw);
+            } catch {
+                return { errors: [], statusValidasi: "", oldInput: null, blokirForm: false };
+            }
+        }
+
+        function setSession(payload) {
+            sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(payload));
+        }
+
+        // Pengamanan keluaran HTML (setara bersihkan() pada PHP)
+        function bersihkan(teks) {
+            const div = document.createElement("div");
+            div.textContent = String(teks ?? "");
+            return div.innerHTML;
+        }
+
+        // Validasi tanggal YYYY-MM-DD dan keabsahan kalender (setara preg_match + checkdate)
+        function isValidDate(dateStr) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+            const [y, m, d] = dateStr.split("-").map(Number);
+            const dt = new Date(y, m - 1, d);
+            return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+        }
+
+        // Render daftar kartu kontak (READ)
+        function renderCards(dataKontak) {
+            const container = document.getElementById("cardsContainer");
+            container.innerHTML = dataKontak.map(data => `
+                <section class="contact-card">
+                    <p class="card-id">ID: ${bersihkan(data.id)}</p>
+                    <a href="index.html?id=${bersihkan(data.id)}#contact" class="btn btn-edit">Edit</a>
+                    <p><strong>Nama:</strong> ${bersihkan(data.nama)}</p>
+                    <p><strong>Email:</strong> ${bersihkan(data.email)}</p>
+                    <p><strong>Semester:</strong> ${bersihkan(data.semester)}</p>
+                    <p><strong>Tanggal Kunjungan:</strong> ${bersihkan(data.tanggal)}</p>
+                    <p><strong>Jenis Pesan:</strong> ${bersihkan(data.jenis_pesan)}</p>
+                    <p><strong>Topik yang Diminati:</strong> ${bersihkan(data.minat)}</p>
+                    <p><strong>Program Studi:</strong> ${bersihkan(data.prodi)}</p>
+                    <p><strong>Pesan:</strong> ${bersihkan(data.pesan)}</p>
+                </section>
+            `).join("");
+        }
+
+        // Mengisi elemen formulir dari sumber nilai ($nilaiForm / $minatForm)
+        function fillForm(nilaiForm, minatForm) {
+            document.getElementById("nama").value = nilaiForm.nama ?? "";
+            document.getElementById("email").value = nilaiForm.email ?? "";
+            document.getElementById("semester").value = nilaiForm.semester ?? "";
+            document.getElementById("tanggal").value = nilaiForm.tanggal ?? "";
+            document.getElementById("pesan").value = nilaiForm.pesan ?? "";
+            document.getElementById("prodi").value = nilaiForm.prodi ?? "";
+
+            document.querySelectorAll('input[name="jenis_pesan"]').forEach(r => {
+                r.checked = (r.value === (nilaiForm.jenis_pesan ?? ""));
+            });
+
+            document.querySelectorAll('input[name="minat[]"]').forEach(cb => {
+                cb.checked = minatForm.includes(cb.value);
+            });
+        }
+
+        // Inisialisasi tampilan (GET / setelah PRG Redirect)
+        function initPage() {
+            const dataKontak = loadData();
+            const session = getSessionAndClear();
+            const params = new URLSearchParams(window.location.search);
+            const modeEdit = params.has("id");
+
+            const flashArea = document.getElementById("flashMessageArea");
+            const formSection = document.getElementById("formSection");
+            const form = document.getElementById("contactForm");
+            const formWrapper = document.getElementById("formWrapper");
+            const formHeading = document.getElementById("formHeading");
+            const hiddenInputs = document.getElementById("hiddenInputs");
+            const formButtons = document.getElementById("formButtons");
+            const editStatusMsg = document.getElementById("editStatusMessage");
+
+            // 1. Tampilkan flash message (error memiliki prioritas lebih tinggi)
+            if (session.errors && session.errors.length > 0) {
+                flashArea.innerHTML = `
+                    <ul class="form-feedback-error">
+                        ${session.errors.map(err => `<li>${bersihkan(err)}</li>`).join("")}
+                    </ul>
+                `;
+            } else if (session.statusValidasi) {
+                flashArea.innerHTML = `
+                    <p class="form-feedback-success">${bersihkan(session.statusValidasi)}</p>
+                `;
+            } else {
+                flashArea.innerHTML = "";
+            }
+
+            // 2. Cek kondisi blokirForm (aksi / ID POST tidak valid)
+            if (session.blokirForm) {
+                formSection.style.display = "none";
+            } else {
+                formSection.style.display = "block";
+            }
+
+            // 3. Cek parameter GET id untuk mode edit
+            let dataEdit = null;
+            let pesanEdit = "";
+            let editOk = false;
+
+            if (modeEdit) {
+                const idInput = (params.get("id") || "").trim();
+                const isValidId = /^[1-9]\d*$/.test(idInput);
+
+                if (!isValidId) {
+                    pesanEdit = "ID data tidak valid.";
+                } else {
+                    const idValid = parseInt(idInput, 10);
+                    dataEdit = dataKontak.find(item => item.id === idValid) || null;
+                    if (!dataEdit) {
+                        pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
+                    } else {
+                        pesanEdit = "Data berhasil ditemukan.";
+                        editOk = true;
+                    }
+                }
+
+                editStatusMsg.innerHTML = `<p class="status-edit-msg ${editOk ? "ok" : "err"}">${bersihkan(pesanEdit)}</p>`;
+            } else {
+                editStatusMsg.innerHTML = "";
+            }
+
+            const recordDitemukan = (dataEdit !== null);
+            const hasOldInput = (session.oldInput !== null);
+
+            // 4. Tentukan sumber nilai formulir ($nilaiForm dan $minatForm)
+            const nilaiForm = (recordDitemukan && !hasOldInput)
+                ? dataEdit
+                : (session.oldInput || {});
+
+            const minatForm = (recordDitemukan && !hasOldInput)
+                ? dataEdit.minat.split(",").map(m => m.trim())
+                : (session.oldInput && Array.isArray(session.oldInput.minat) ? session.oldInput.minat : []);
+
+            fillForm(nilaiForm, minatForm);
+
+            // 5. Sesuaikan heading, class, hidden input, dan tombol sesuai mode
+            if (modeEdit && recordDitemukan) {
+                formHeading.textContent = "Formulir Edit Data Kontak";
+                form.classList.remove("form-tambah");
+                form.classList.add("form-edit");
+                formWrapper.classList.add("form-edit");
+
+                hiddenInputs.innerHTML = `
+                    <input type="hidden" name="aksi" value="update" />
+                    <input type="hidden" name="id" value="${bersihkan(dataEdit.id)}" />
+                `;
+                formButtons.innerHTML = `
+                    <button type="submit" class="btn">Simpan Perubahan</button>
+                    <a href="index.html#contact" class="link-cancel">Batal</a>
+                `;
+            } else if (!modeEdit) {
+                formHeading.textContent = "Formulir Kontak";
+                form.classList.add("form-tambah");
+                form.classList.remove("form-edit");
+                formWrapper.classList.remove("form-edit");
+
+                hiddenInputs.innerHTML = `<input type="hidden" name="aksi" value="tambah" />`;
+                formButtons.innerHTML = `
+                    <button type="submit" class="btn">Kirim</button>
+                    <button type="reset" class="btn">Batal</button>
+                `;
+            } else {
+                // Mode edit tetapi ID tidak valid / record tidak ditemukan -> tanpa aksi & tombol kirim
+                formHeading.textContent = "Formulir Edit Data Kontak";
+                form.classList.remove("form-tambah");
+                form.classList.add("form-edit");
+                formWrapper.classList.add("form-edit");
+
+                hiddenInputs.innerHTML = "";
+                formButtons.innerHTML = `<a href="index.html#contact" class="link-cancel">Kembali ke Mode Tambah</a>`;
+            }
+
+            // 6. Tampilkan daftar kartu kontak (READ)
+            renderCards(dataKontak);
+        }
+
+        // Pemrosesan pengiriman formulir (Simulasi POST -> Validasi -> UPDATE/CREATE -> PRG)
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const aksiForm = String(formData.get("aksi") ?? "");
+            let idUpdate = null;
+
+            // Cek aksi yang diizinkan
+            if (aksiForm !== "tambah" && aksiForm !== "update") {
+                setSession({
+                    errors: ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."],
+                    statusValidasi: "",
+                    oldInput: null,
+                    blokirForm: true
+                });
+                window.location.href = "index.html#contact";
+                return;
+            }
+
+            // Validasi primary key untuk UPDATE
+            if (aksiForm === "update") {
+                const idInput = String(formData.get("id") ?? "").trim();
+                if (!/^[1-9]\d*$/.test(idInput)) {
+                    setSession({
+                        errors: ["ID data tidak valid. Perubahan tidak dapat disimpan."],
+                        statusValidasi: "",
+                        oldInput: {},
+                        blokirForm: true
+                    });
+                    window.location.href = "index.html#contact";
+                    return;
+                }
+                idUpdate = parseInt(idInput, 10);
+            }
+
+            // Ambil & normalisasi data masukan (trim + saring checkbox)
+            const nama = String(formData.get("nama") ?? "").trim();
+            const email = String(formData.get("email") ?? "").trim();
+            const semesterForm = String(formData.get("semester") ?? "").trim();
+            const tanggal = String(formData.get("tanggal") ?? "").trim();
+            const jenisPesan = String(formData.get("jenis_pesan") ?? "").trim();
+            const prodi = String(formData.get("prodi") ?? "").trim();
+            const pesan = String(formData.get("pesan") ?? "").trim();
+
+            const minatRaw = formData.getAll("minat[]");
+            const minatValid = [...new Set(
+                minatRaw.filter(m => typeof m === "string" && (m === "HTML" || m === "CSS"))
+            )];
+
+            // Validasi sisi peladen (disimulasikan di JS)
+            const errors = [];
+            if (nama.length < 3 || nama.length > 50) {
+                errors.push("Nama harus diisi 3 sampai 50 karakter.");
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errors.push("Alamat email tidak valid.");
+            }
+            const semesterValid = /^-?\d+$/.test(semesterForm) ? parseInt(semesterForm, 10) : NaN;
+            if (isNaN(semesterValid) || semesterValid < 1 || semesterValid > 14) {
+                errors.push("Semester harus berupa angka 1 sampai 14.");
+            }
+            if (!isValidDate(tanggal)) {
+                errors.push("Tanggal kunjungan tidak valid.");
+            }
+            if (jenisPesan !== "pertanyaan" && jenisPesan !== "saran") {
+                errors.push("Jenis pesan tidak valid.");
+            }
+            if (minatValid.length === 0) {
+                errors.push("Pilih minimal satu topik yang diminati.");
+            }
+            if (prodi !== "SI" && prodi !== "TI") {
+                errors.push("Program studi tidak valid.");
+            }
+            if (pesan === "" || pesan.length > 300) {
+                errors.push("Pesan harus diisi dan maksimal 300 karakter.");
+            }
+
+            const oldInput = {
+                nama,
+                email,
+                semester: semesterForm,
+                tanggal,
+                jenis_pesan: jenisPesan,
+                minat: minatValid,
+                prodi,
+                pesan
+            };
+
+            // Jika validasi gagal -> simpan ke session & redirect PRG
+            if (errors.length > 0) {
+                setSession({ errors, statusValidasi: "", oldInput, blokirForm: false });
+                const tujuan = (aksiForm === "update")
+                    ? `index.html?id=${idUpdate}#contact`
+                    : "index.html#contact";
+                window.location.href = tujuan;
+                return;
+            }
+
+            const dataKontak = loadData();
+            const minatStr = minatValid.join(", ");
+
+            if (aksiForm === "update") {
+                const idx = dataKontak.findIndex(item => item.id === idUpdate);
+                if (idx === -1) {
+                    setSession({
+                        errors: ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."],
+                        statusValidasi: "",
+                        oldInput,
+                        blokirForm: false
+                    });
+                    window.location.href = `index.html?id=${idUpdate}#contact`;
+                    return;
+                }
+
+                // Proses UPDATE
+                dataKontak[idx] = {
+                    id: idUpdate,
+                    nama,
+                    email,
+                    semester: semesterValid,
+                    tanggal,
+                    jenis_pesan: jenisPesan,
+                    minat: minatStr,
+                    prodi,
+                    pesan
+                };
+                saveData(dataKontak);
+
+                setSession({
+                    errors: [],
+                    statusValidasi: "Perubahan data berhasil disimpan.",
+                    oldInput: null,
+                    blokirForm: false
+                });
+                window.location.href = "index.html#contact";
+            } else {
+                // Proses CREATE (tambah)
+                const nextId = dataKontak.length > 0
+                    ? Math.max(...dataKontak.map(item => item.id)) + 1
+                    : 1;
+
+                dataKontak.push({
+                    id: nextId,
+                    nama,
+                    email,
+                    semester: semesterValid,
+                    tanggal,
+                    jenis_pesan: jenisPesan,
+                    minat: minatStr,
+                    prodi,
+                    pesan
+                });
+                saveData(dataKontak);
+
+                setSession({
+                    errors: [],
+                    statusValidasi: "Data berhasil disimpan ke database.",
+                    oldInput: null,
+                    blokirForm: false
+                });
+                window.location.href = "index.html#contact";
+            }
+        });
+
+        // Jalankan inisialisasi saat halaman dimuat
+        initPage();
+    </script>
+</body>
+</html>
